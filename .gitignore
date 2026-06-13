@@ -1,0 +1,13 @@
+# --- Secrets / credentials (NEVER commit) ---
+php/mail-config.php
+
+# --- OS / editor junk ---
+.DS_Store
+**/.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- Logs ---
+*.log
+error_log

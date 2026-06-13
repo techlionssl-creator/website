@@ -1,0 +1,15 @@
+# Block direct web access to the SMTP credentials file.
+# form-process.php includes it server-side, but nobody should be able to
+# request it over HTTP (e.g. https://site/php/mail-config.php).
+
+<Files "mail-config.php">
+    # Apache 2.4+
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    # Apache 2.2 and older
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
